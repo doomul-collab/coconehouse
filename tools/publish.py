@@ -23,7 +23,7 @@ if out.exists():
     seen = {i.get("url") or i.get("title") for i in items}
     items = items + [i for i in old.get("items", []) if (i.get("url") or i.get("title")) not in seen]
 
-order = {"mansion": 0, "house": 1, "apartment": 2}
+order = {"mansion": 0, "rent": 1, "house": 2, "apartment": 3}
 items.sort(key=lambda i: (order.get(i.get("type"), 9), i.get("price") or 0))
 now = datetime.now(timezone(timedelta(hours=9))).strftime("%Y-%m-%d %H:%M")
 out.write_text(json.dumps({"date": date, "generated": now, "note": day.get("note", ""), "items": items},

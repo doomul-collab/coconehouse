@@ -27,9 +27,9 @@ h2{font-size:18px;color:var(--primary);margin:18px 0 6px}
 .filters input{flex:1;min-width:180px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
 .card{background:var(--card);border-radius:12px;padding:14px 16px;box-shadow:0 4px 14px rgba(20,40,70,.06);border-left:4px solid var(--primary);display:flex;flex-direction:column;gap:6px}
-.card.house{border-left-color:var(--house)}.card.apartment{border-left-color:var(--apartment)}
+.card.rent{border-left-color:#6a5acd}.card.house{border-left-color:var(--house)}.card.apartment{border-left-color:var(--apartment)}
 .tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;color:#fff;background:var(--mansion);margin-right:6px}
-.tag.house{background:var(--house)}.tag.apartment{background:var(--apartment)}
+.tag.rent{background:#6a5acd}.tag.house{background:var(--house)}.tag.apartment{background:var(--apartment)}
 .card h3{margin:0;font-size:15px}
 .price{font-size:19px;font-weight:700;color:var(--accent)}
 .meta{font-size:13px;color:var(--muted)}
@@ -67,7 +67,7 @@ footer a{color:var(--muted)}
 
   <section id="today" class="on">
     <h2 id="todayTitle">오늘의 신규 물건</h2>
-    <p class="sub">맨션은 후쿠오카현 주택숙박사업 신고 목록에 있는 건물만 표시합니다. 단독주택과 아파트 전체는 조건에 맞는 신규 매물을 모두 표시합니다.</p>
+    <p class="sub">맨션(매매·임대)은 후쿠오카현 주택숙박사업 신고 목록에 있는 건물만 표시합니다. 단독주택과 아파트 전체는 조건에 맞는 신규 매물을 모두 표시합니다.</p>
     <div class="counts" id="todayCounts"></div>
     <div id="todayList" class="grid"></div>
   </section>
@@ -75,7 +75,7 @@ footer a{color:var(--muted)}
   <section id="history">
     <h2>지난 기록</h2>
     <div class="filters">
-      <select id="hType"><option value="">전체 구분</option><option value="mansion">맨션</option><option value="house">단독주택</option><option value="apartment">아파트 전체</option></select>
+      <select id="hType"><option value="">전체 구분</option><option value="mansion">맨션 매매</option><option value="rent">맨션 임대</option><option value="house">단독주택</option><option value="apartment">아파트 전체</option></select>
       <select id="hWard"><option value="">전체 区</option></select>
       <input id="hQ" placeholder="건물명·주소 검색">
     </div>
@@ -104,7 +104,7 @@ footer a{color:var(--muted)}
 </div>
 
 <script>
-const TYPE_LABEL={mansion:"맨션",house:"단독주택",apartment:"아파트 전체"};
+const TYPE_LABEL={mansion:"맨션 매매",rent:"맨션 임대",house:"단독주택",apartment:"아파트 전체"};
 const WARDS=["中央区","博多区","東区","南区","城南区","早良区","西区"];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
@@ -141,7 +141,7 @@ async function loadListings(){
   const t=DAYS[0];
   if(!t){$("todayList").innerHTML=`<div class="empty">아직 수집된 매물이 없습니다. 첫 결과는 다음 날 아침에 올라옵니다.</div>`;return renderHistory()}
   $("todayTitle").textContent=`${t.date} 신규 물건`;
-  const c={mansion:0,house:0,apartment:0};t.items.forEach(i=>c[i.type]=(c[i.type]||0)+1);
+  const c={mansion:0,rent:0,house:0,apartment:0};t.items.forEach(i=>c[i.type]=(c[i.type]||0)+1);
   $("todayCounts").innerHTML=Object.keys(c).map(k=>`<div class="count">${TYPE_LABEL[k]}<b>${c[k]}</b></div>`).join("");
   $("todayList").innerHTML=t.items.length?t.items.map(card).join(""):`<div class="empty">${esc(t.note||"오늘은 조건에 맞는 신규 물건이 없습니다.")}</div>`;
   renderHistory();

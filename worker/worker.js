@@ -5,7 +5,7 @@
 const SESSION_HOURS = 12;
 const MAX_FAILS = 5;
 const LOCK_SECONDS = 15 * 60;
-const TYPES = ["mansion", "house", "apartment"];
+const TYPES = ["mansion", "rent", "house", "apartment"];
 const ORIGINS = ["https://coconehouse.com", "https://www.coconehouse.com"];
 let CORS = {};
 

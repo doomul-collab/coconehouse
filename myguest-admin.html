@@ -61,7 +61,8 @@ a{color:var(--primary)}
       <input id="fEmail" type="email" placeholder="메일 주소" required>
       <input id="fRel" placeholder="관계 (예: 지인, 투자 파트너)">
       <div class="full chips">받을 구분:
-        <label><input type="checkbox" name="types" value="mansion" checked>맨션</label>
+        <label><input type="checkbox" name="types" value="mansion" checked>맨션 매매</label>
+        <label><input type="checkbox" name="types" value="rent" checked>맨션 임대</label>
         <label><input type="checkbox" name="types" value="house" checked>단독주택</label>
         <label><input type="checkbox" name="types" value="apartment" checked>아파트 전체</label>
         <label style="margin-left:14px"><input type="checkbox" id="fActive" checked>메일 받기</label>
@@ -89,7 +90,7 @@ a{color:var(--primary)}
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const TL={mansion:"맨션",house:"단독",apartment:"아파트"};
+const TL={mansion:"맨션 매매",rent:"맨션 임대",house:"단독",apartment:"아파트"};
 const API="https://myguest-api.doomul.workers.dev/api/";
 let R=[],editId=null;
 const tok=()=>{try{return sessionStorage.getItem("mg_session")||""}catch(e){return ""}};
