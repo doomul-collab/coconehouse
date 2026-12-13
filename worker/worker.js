@@ -1,4 +1,4 @@
-// coconehouse.com/api/*  —  myguest 관리자용 Cloudflare Worker
+// myguest 관리자용 Cloudflare Worker (workers.dev). 화면은 https://coconehouse.com 에서 호출
 // KV binding: MYGUEST
 // Secrets: ADMIN_PASSWORD (관리자 비밀번호), API_TOKEN (예약 작업용 읽기/기록 토큰), SESSION_SECRET (세션 서명용)
 
@@ -6,14 +6,21 @@ const SESSION_HOURS = 12;
 const MAX_FAILS = 5;
 const LOCK_SECONDS = 15 * 60;
 const TYPES = ["mansion", "house", "apartment"];
+const ORIGINS = ["https://coconehouse.com", "https://www.coconehouse.com"];
+let CORS = {};
 
 export default {
   async fetch(req, env) {
+    const origin = req.headers.get("origin") || "";
+    CORS = ORIGINS.includes(origin)
+      ? { "access-control-allow-origin": origin, "access-control-allow-headers": "content-type, authorization",
+          "access-control-allow-methods": "GET, POST, PUT, OPTIONS", "vary": "origin" }
+      : {};
+    if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
     const url = new URL(req.url);
     const path = url.pathname.replace(/\/+$/, "");
     try {
       if (path === "/api/login" && req.method === "POST") return login(req, env);
-      if (path === "/api/logout" && req.method === "POST") return logout();
       if (path === "/api/session" && req.method === "GET")
         return json({ admin: await isAdmin(req, env) });
 
@@ -57,7 +64,7 @@ export default {
 function json(obj, status = 200, headers = {}) {
   return new Response(JSON.stringify(obj), {
     status,
-    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...headers },
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...CORS, ...headers },
   });
 }
 
@@ -87,9 +94,13 @@ function safeEqual(a, b) {
   return diff === 0;
 }
 
-function isBot(req, env) {
+function bearer(req) {
   const h = req.headers.get("authorization") || "";
-  return !!env.API_TOKEN && h.startsWith("Bearer ") && safeEqual(h.slice(7), env.API_TOKEN);
+  return h.startsWith("Bearer ") ? h.slice(7) : "";
+}
+
+function isBot(req, env) {
+  return !!env.API_TOKEN && safeEqual(bearer(req), env.API_TOKEN);
 }
 
 async function hmac(secret, msg) {
@@ -100,9 +111,9 @@ async function hmac(secret, msg) {
 }
 
 async function isAdmin(req, env) {
-  const m = (req.headers.get("cookie") || "").match(/(?:^|;\s*)mg_session=([^;]+)/);
-  if (!m) return false;
-  const [exp, sig] = m[1].split(".");
+  const t = bearer(req);
+  if (!t.startsWith("s.")) return false;
+  const [, exp, sig] = t.split(".");
   if (!exp || !sig || Date.now() > Number(exp)) return false;
   return safeEqual(sig, await hmac(env.SESSION_SECRET, "admin." + exp));
 }
@@ -120,12 +131,6 @@ async function login(req, env) {
   }
   await env.MYGUEST.delete(failKey);
   const exp = Date.now() + SESSION_HOURS * 3600 * 1000;
-  const token = exp + "." + (await hmac(env.SESSION_SECRET, "admin." + exp));
-  return json({ ok: true }, 200, {
-    "set-cookie": `mg_session=${token}; Path=/api; HttpOnly; Secure; SameSite=Strict; Max-Age=${SESSION_HOURS * 3600}`,
-  });
-}
-
-function logout() {
-  return json({ ok: true }, 200, { "set-cookie": "mg_session=; Path=/api; HttpOnly; Secure; SameSite=Strict; Max-Age=0" });
+  const session = "s." + exp + "." + (await hmac(env.SESSION_SECRET, "admin." + exp));
+  return json({ ok: true, session, expires: exp });
 }
