@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>관리자 | 후쿠오카 민박 신규 매물</title>
+<style>
+:root{--bg:#f4fbff;--primary:#2f6fa8;--muted:#6b7f93;--text:#123244;--line:#dbe8f3;--danger:#b2433a}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+.wrap{max-width:1000px;margin:0 auto;padding:20px}
+h1{font-size:20px;color:var(--primary);margin:6px 0 4px}
+h2{font-size:16px;color:var(--primary);margin:26px 0 8px}
+.sub{color:var(--muted);font-size:13px;margin:0 0 10px}
+.box{background:#fff;border-radius:12px;padding:18px;box-shadow:0 4px 14px rgba(20,40,70,.06)}
+.login{max-width:360px;margin:60px auto}
+input,select,textarea{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;width:100%;background:#fff}
+button{font:inherit;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;background:var(--primary);color:#fff}
+button.ghost{background:#eef4fa;color:var(--text)}
+button.danger{background:#fbeceb;color:var(--danger)}
+.msg{font-size:13px;margin-top:8px;min-height:18px}
+.err{color:var(--danger)}.okm{color:#2b7a46}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{color:#24507a;font-weight:600;background:#f1f7fd}
+.chips label{display:inline-flex;align-items:center;gap:4px;margin-right:10px;font-size:13px}
+.chips input{width:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.form{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:10px}
+.form .full{grid-column:1/-1}
+.row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.off{opacity:.5}
+a{color:var(--primary)}
+@media(max-width:700px){.form{grid-template-columns:1fr}table .hide-s{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div id="loginView" class="login box" hidden>
+  <h1>관리자 로그인</h1>
+  <p class="sub">메일 받을 사람을 관리하는 화면입니다.</p>
+  <form id="loginForm">
+    <input type="password" id="pw" placeholder="관리자 비밀번호" autocomplete="current-password" required>
+    <div class="row"><button type="submit">로그인</button><a href="myguest.html" style="align-self:center;font-size:13px">← 매물 화면으로</a></div>
+    <div class="msg" id="loginMsg"></div>
+  </form>
+</div>
+
+<div id="adminView" hidden>
+  <div class="top">
+    <div><h1>관리자 화면</h1><p class="sub">여기에 등록된 사람에게 매일 아침 신규 물건 메일이 발송됩니다. 관리자(doomul@gmail.com)는 항상 전체 결과를 받습니다.</p></div>
+    <div class="row" style="margin:0"><a href="myguest.html" style="align-self:center;font-size:13px">매물 화면</a><button class="ghost" id="logoutBtn">로그아웃</button></div>
+  </div>
+
+  <h2 id="formTitle">받는 사람 추가</h2>
+  <div class="box">
+    <form id="rForm" class="form">
+      <input id="fName" placeholder="이름" required>
+      <input id="fEmail" type="email" placeholder="메일 주소" required>
+      <input id="fRel" placeholder="관계 (예: 지인, 투자 파트너)">
+      <div class="full chips">받을 구분:
+        <label><input type="checkbox" name="types" value="mansion" checked>맨션</label>
+        <label><input type="checkbox" name="types" value="house" checked>단독주택</label>
+        <label><input type="checkbox" name="types" value="apartment" checked>아파트 전체</label>
+        <label style="margin-left:14px"><input type="checkbox" id="fActive" checked>메일 받기</label>
+      </div>
+      <input id="fMemo" class="full" placeholder="메모 (선택)">
+      <div class="full row" style="margin:0"><button type="submit" id="saveBtn">추가</button><button type="button" class="ghost" id="cancelBtn" hidden>취소</button></div>
+    </form>
+    <div class="msg" id="rMsg"></div>
+  </div>
+
+  <h2>받는 사람 목록 <span class="sub" id="rCount"></span></h2>
+  <div class="box" style="padding:6px 10px;overflow-x:auto">
+    <table><thead><tr><th>이름</th><th>메일</th><th class="hide-s">관계</th><th>받을 구분</th><th>상태</th><th></th></tr></thead>
+    <tbody id="rBody"></tbody></table>
+  </div>
+
+  <h2>발송 기록</h2>
+  <div class="box" style="padding:6px 10px;overflow-x:auto">
+    <table><thead><tr><th>날짜</th><th>신규 물건</th><th>받은 사람</th><th class="hide-s">비고</th></tr></thead>
+    <tbody id="logBody"></tbody></table>
+  </div>
+</div>
+
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const TL={mansion:"맨션",house:"단독",apartment:"아파트"};
+let R=[],editId=null;
+
+async function api(path,opt={}){
+  const r=await fetch("/api/"+path,{credentials:"same-origin",headers:{"content-type":"application/json"},...opt});
+  const d=await r.json().catch(()=>({}));
+  if(r.status===401&&path!=="login"){show(false);throw new Error("unauthorized")}
+  return {status:r.status,data:d};
+}
+function show(admin){$("loginView").hidden=admin;$("adminView").hidden=!admin;if(admin)loadAll();else $("pw").focus()}
+
+$("loginForm").onsubmit=async e=>{
+  e.preventDefault();$("loginMsg").textContent="";
+  const {status,data}=await api("login",{method:"POST",body:JSON.stringify({password:$("pw").value})});
+  $("pw").value="";
+  if(status===200)return show(true);
+  $("loginMsg").className="msg err";
+  $("loginMsg").textContent=status===429?"여러 번 틀려서 15분 동안 잠겼습니다.":`비밀번호가 맞지 않습니다.${data.remaining!=null?` (남은 시도 ${data.remaining}회)`:""}`;
+};
+$("logoutBtn").onclick=async()=>{await api("logout",{method:"POST"});show(false)};
+
+async function loadAll(){
+  const r=await api("recipients");R=r.data.recipients||[];render();
+  const l=await api("sendlog");
+  $("logBody").innerHTML=(l.data.log||[]).slice(0,60).map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.count??"")}건</td><td>${esc((x.sent||[]).join(", "))}</td><td class="hide-s">${esc(x.note||"")}</td></tr>`).join("")||`<tr><td colspan="4" class="sub">아직 발송 기록이 없습니다.</td></tr>`;
+}
+function render(){
+  $("rCount").textContent=`(${R.length}명)`;
+  $("rBody").innerHTML=R.map(r=>`<tr class="${r.active?"":"off"}"><td>${esc(r.name)}</td><td>${esc(r.email)}</td><td class="hide-s">${esc(r.relation)}</td>
+    <td>${r.types.map(t=>TL[t]).join(", ")}</td><td>${r.active?"받기":"중지"}</td>
+    <td style="white-space:nowrap"><button class="ghost" onclick="edit('${r.id}')">편집</button> <button class="danger" onclick="del('${r.id}')">삭제</button></td></tr>`).join("")
+    ||`<tr><td colspan="6" class="sub">등록된 사람이 없습니다. 위에서 추가하세요.</td></tr>`;
+}
+async function save(list,msg){
+  const {status,data}=await api("recipients",{method:"PUT",body:JSON.stringify({recipients:list})});
+  if(status===200){R=data.recipients;render();$("rMsg").className="msg okm";$("rMsg").textContent=msg}
+  else{$("rMsg").className="msg err";$("rMsg").textContent="저장하지 못했습니다. 메일 주소를 확인하세요."}
+}
+function resetForm(){editId=null;$("rForm").reset();$("formTitle").textContent="받는 사람 추가";$("saveBtn").textContent="추가";$("cancelBtn").hidden=true}
+$("cancelBtn").onclick=resetForm;
+$("rForm").onsubmit=async e=>{
+  e.preventDefault();
+  const rec={id:editId||crypto.randomUUID(),name:$("fName").value.trim(),email:$("fEmail").value.trim(),relation:$("fRel").value.trim(),
+    memo:$("fMemo").value.trim(),active:$("fActive").checked,types:[...document.querySelectorAll('input[name=types]:checked')].map(x=>x.value)};
+  if(!rec.types.length){$("rMsg").className="msg err";$("rMsg").textContent="받을 구분을 하나 이상 고르세요.";return}
+  const list=editId?R.map(r=>r.id===editId?rec:r):[...R,rec];
+  await save(list,editId?`${rec.name} 님 정보를 수정했습니다.`:`${rec.name} 님을 추가했습니다.`);resetForm();
+};
+window.edit=id=>{
+  const r=R.find(x=>x.id===id);if(!r)return;editId=id;
+  $("fName").value=r.name;$("fEmail").value=r.email;$("fRel").value=r.relation;$("fMemo").value=r.memo;$("fActive").checked=r.active;
+  document.querySelectorAll('input[name=types]').forEach(c=>c.checked=r.types.includes(c.value));
+  $("formTitle").textContent=`${r.name} 님 편집`;$("saveBtn").textContent="저장";$("cancelBtn").hidden=false;window.scrollTo({top:0,behavior:"smooth"});
+};
+window.del=async id=>{
+  const r=R.find(x=>x.id===id);if(!r)return;
+  if(!confirm(`${r.name} 님을 목록에서 삭제할까요?`))return;
+  await save(R.filter(x=>x.id!==id),`${r.name} 님을 삭제했습니다.`);
+};
+
+api("session").then(r=>show(!!r.data.admin)).catch(()=>show(false));
+</script>
+</body>
+</html>
