@@ -33,6 +33,7 @@ h2{font-size:18px;color:var(--primary);margin:18px 0 6px}
 .card h3{margin:0;font-size:15px}
 .price{font-size:19px;font-weight:700;color:var(--accent)}
 .meta{font-size:13px;color:var(--muted)}
+.ng{font-size:12.5px;background:#fdecea;border-radius:8px;padding:6px 8px;color:#a12b20;font-weight:600}
 .basis{font-size:12.5px;background:#eef6fd;border-radius:8px;padding:6px 8px;color:#24507a}
 .card a{font-size:13px;color:var(--primary);text-decoration:none;font-weight:600}
 .grid .empty{grid-column:1/-1}
@@ -67,7 +68,7 @@ footer a{color:var(--muted)}
 
   <section id="today" class="on">
     <h2 id="todayTitle">오늘의 신규 물건</h2>
-    <p class="sub">맨션(매매·임대)은 후쿠오카현 주택숙박사업 신고 목록에 있는 건물만 표시합니다. 단독주택과 아파트 전체는 조건에 맞는 신규 매물을 모두 표시합니다.</p>
+    <p class="sub">맨션(매매·임대)은 후쿠오카현 주택숙박사업 신고 목록에 있는 건물만 표시합니다. 다만 500만엔 이하 맨션은 목록에 없어도 「민박 불가(참고)」로 따로 표시합니다. 단독주택과 아파트 전체는 조건에 맞는 신규 매물을 모두 표시합니다.</p>
     <div class="counts" id="todayCounts"></div>
     <div id="todayList" class="grid"></div>
   </section>
@@ -121,14 +122,15 @@ function priceText(p){if(p==null||p==="")return"";const n=Number(p);if(isNaN(n))
 
 function card(it){
   const b=it.building;
+  const ng=it.minpaku===false?`<div class="ng">민박 불가(참고): 민박 신고 목록에 없는 건물입니다. 500만엔 이하라 참고용으로만 표시합니다.</div>`:"";
   const basis=b?`<div class="basis">민박 신고 이력: ${esc(b.name)} · ${[b.l2020&&"2020",b.l2024&&"2024",b.l2026&&"2026"].filter(Boolean).join("/")} 목록${b.rooms?` · 호실 ${esc(b.rooms)}`:""}${b.current?" · 현재 신고 중":" · 과거 이력"}</div>`:"";
   const meta=[it.ward&&it.address?it.address:(it.address||it.ward),it.station&&`${it.station}${it.walk?` 도보 ${it.walk}분`:""}`,
     it.layout,it.area&&`${it.area}㎡`,it.built&&`${it.built} 준공`].filter(Boolean).map(esc).join(" · ");
   return `<div class="card ${esc(it.type)}">
-    <div><span class="tag ${esc(it.type)}">${TYPE_LABEL[it.type]||esc(it.type)}</span><span class="meta">${esc(it.source||"")}</span></div>
+    <div><span class="tag ${esc(it.type)}">${TYPE_LABEL[it.type]||esc(it.type)}</span>${it.status?`<span class="meta">${esc(it.status)} · </span>`:""}<span class="meta">${esc(it.source||"")}</span></div>
     <h3>${esc(it.title||it.address||"")}</h3>
     <div class="price">${priceText(it.price)}${it.yield?` <span class="meta">표면이율 ${esc(it.yield)}%</span>`:""}</div>
-    <div class="meta">${meta}</div>${basis}
+    <div class="meta">${meta}</div>${ng}${basis}
     ${it.url?`<a href="${esc(it.url)}" target="_blank" rel="noopener">매물 보기 →</a>`:""}
   </div>`;
 }
@@ -142,7 +144,8 @@ async function loadListings(){
   if(!t){$("todayList").innerHTML=`<div class="empty">아직 수집된 매물이 없습니다. 첫 결과는 다음 날 아침에 올라옵니다.</div>`;return renderHistory()}
   $("todayTitle").textContent=`${t.date} 신규 물건`;
   const c={mansion:0,rent:0,house:0,apartment:0};t.items.forEach(i=>c[i.type]=(c[i.type]||0)+1);
-  $("todayCounts").innerHTML=Object.keys(c).map(k=>`<div class="count">${TYPE_LABEL[k]}<b>${c[k]}</b></div>`).join("");
+  const ngc=t.items.filter(i=>i.minpaku===false).length;
+  $("todayCounts").innerHTML=Object.keys(c).map(k=>`<div class="count">${TYPE_LABEL[k]}<b>${c[k]}</b></div>`).join("")+(ngc?`<div class="count">그중 민박 불가(참고)<b>${ngc}</b></div>`:"");
   $("todayList").innerHTML=t.items.length?t.items.map(card).join(""):`<div class="empty">${esc(t.note||"오늘은 조건에 맞는 신규 물건이 없습니다.")}</div>`;
   renderHistory();
 }
