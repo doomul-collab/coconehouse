@@ -21,7 +21,7 @@
    "minpaku": false,
    "title_ko": "",
    "address_ko": "후쿠오카현 후쿠오카시 미나미구 오구스",
-   "station_ko": "니시테쓰 덴진오무타선 다카미야역"
+   "station_ko": "니시테쓰 텐진오무타선 타카미야역"
   },
   {
    "type": "mansion",
@@ -54,7 +54,7 @@
    },
    "title_ko": "라 레지단스 도 판테루",
    "address_ko": "후쿠오카현 후쿠오카시 주오구 아라토 2초메 5-30",
-   "station_ko": "후쿠오카시 지하철 구코선 오호리코엔역"
+   "station_ko": "후쿠오카시 지하철 쿠코선 오호리코엔역"
   },
   {
    "type": "mansion",
@@ -74,7 +74,7 @@
    "minpaku": false,
    "title_ko": "",
    "address_ko": "후쿠오카현 후쿠오카시 히가시구 마쓰카다이 2초메 10-43",
-   "station_ko": "JR 가고시마본선 규산다이마에역"
+   "station_ko": "JR 카고시마본선 큐산다이마에역"
   },
   {
    "type": "mansion",
@@ -93,8 +93,8 @@
    "source": "健美家",
    "minpaku": false,
    "title_ko": "",
-   "address_ko": "후쿠오카현 후쿠오카시 미나미구 다마가와마치 18-39",
-   "station_ko": "니시테쓰 덴진오무타선 다카미야역"
+   "address_ko": "후쿠오카현 후쿠오카시 미나미구 타마가와마치 18-39",
+   "station_ko": "니시테쓰 텐진오무타선 타카미야역"
   },
   {
    "type": "house",
@@ -113,7 +113,7 @@
    "source": "SUUMO",
    "title_ko": "",
    "address_ko": "후쿠오카현 후쿠오카시 히가시구 사이토자키 1초메",
-   "station_ko": "JR 가시이선 사이토자키역"
+   "station_ko": "JR 카시이선 사이토자키역"
   },
   {
    "type": "apartment",
@@ -131,7 +131,7 @@
    "url": "https://www.kenbiya.com/pp2/f/fukuoka/fukuoka-shi/6/re_4773668epy/",
    "source": "健美家",
    "title_ko": "",
-   "address_ko": "후쿠오카현 후쿠오카시 조난구 도리카이 4초메",
+   "address_ko": "후쿠오카현 후쿠오카시 조난구 토리카이 4초메",
    "station_ko": "후쿠오카시 지하철 나나쿠마선 베후역"
   }
  ]

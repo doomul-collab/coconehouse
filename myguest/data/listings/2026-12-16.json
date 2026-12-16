@@ -29,11 +29,11 @@
     "l2026": true,
     "current": true,
     "last": "2026-09-10",
-    "name_ko": "메존 도 곤포토"
+    "name_ko": "메존 도 콘포토"
    },
-   "title_ko": "메존 도 곤포토",
+   "title_ko": "메존 도 콘포토",
    "address_ko": "후쿠오카현 후쿠오카시 미나미구 오하시 2초메 24-25",
-   "station_ko": "니시테쓰 덴진오무타선 오하시역"
+   "station_ko": "니시테쓰 텐진오무타선 오하시역"
   },
   {
    "type": "mansion",
@@ -53,7 +53,7 @@
    "yield": 10.16,
    "title_ko": "",
    "address_ko": "후쿠오카현 후쿠오카시 미나미구 이지리 4초메 41-1",
-   "station_ko": "JR 가고시마본선 사사바루역"
+   "station_ko": "JR 카고시마본선 사사바루역"
   },
   {
    "type": "mansion",
@@ -85,8 +85,8 @@
    },
    "yield": 9.33,
    "title_ko": "라 레지단스 도 후쿠오카켄초마에",
-   "address_ko": "후쿠오카현 후쿠오카시 하카타구 지요 1초메 30-24",
-   "station_ko": "JR 가고시마본선 요시즈카역",
+   "address_ko": "후쿠오카현 후쿠오카시 하카타구 치요 1초메 30-24",
+   "station_ko": "JR 카고시마본선 요시즈카역",
    "reading_check": [
     "福岡県庁前"
    ]
@@ -127,8 +127,8 @@
    "url": "https://click.e.suumo.jp/?qs=ABl7ImQiOjUwOTEsInQiOjgwNDYsInMiOjd9AAcAAAAAC1iDTQj4DdQqgv9dMD9e89oIAy3Wkk3-Hx-9HHnVGGjiScVjWV9KkVWSciPYkqwt1PhTtATyWi5no3OlE3FtybHeEnXpCodyGNU_5hE3Wp8F",
    "source": "SUUMO",
    "title_ko": "",
-   "address_ko": "후쿠오카현 후쿠오카시 조난구 도모오카 5초메",
-   "station_ko": "지하철 나나쿠마선 가나야마역"
+   "address_ko": "후쿠오카현 후쿠오카시 조난구 토모오카 5초메",
+   "station_ko": "지하철 나나쿠마선 카나야마역"
   },
   {
    "type": "apartment",
@@ -146,8 +146,8 @@
    "source": "健美家",
    "yield": 10.0,
    "title_ko": "",
-   "address_ko": "후쿠오카현 후쿠오카시 히가시구 가시이에키히가시 1초메",
-   "station_ko": "JR 가고시마본선 가시이역"
+   "address_ko": "후쿠오카현 후쿠오카시 히가시구 카시이에키히가시 1초메",
+   "station_ko": "JR 카고시마본선 카시이역"
   },
   {
    "type": "apartment",
@@ -166,7 +166,7 @@
    "yield": 6.31,
    "title_ko": "",
    "address_ko": "후쿠오카현 후쿠오카시 하카타구 나카 2초메",
-   "station_ko": "JR 가고시마본선 다케시타역"
+   "station_ko": "JR 카고시마본선 타케시타역"
   },
   {
    "type": "apartment",
@@ -185,7 +185,7 @@
    "yield": 6.36,
    "title_ko": "",
    "address_ko": "후쿠오카현 후쿠오카시 하카타구 미나미하치만마치 2초메 8-9",
-   "station_ko": "니시테쓰 덴진오무타선 잣쇼노쿠마역"
+   "station_ko": "니시테쓰 텐진오무타선 잣쇼노쿠마역"
   },
   {
    "type": "apartment",
