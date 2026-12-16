@@ -124,28 +124,29 @@ footer{text-align:center;color:var(--muted);padding:18px;margin-top:30px}
         </div>
 
         <!-- Improved Formspree form for readable email (table template) -->
-        <form action="https://formspree.io/f/xjkneyje" method="POST">
+        <form id="contactForm" action="https://formspree.io/f/xjkneyje" method="POST">
           <input type="hidden" name="_subject" value="【Cocone House】お問い合わせが届きました">
           <input type="hidden" name="_template" value="table">
+          <div style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
 
           <div class="form-field">
-            <label>お名前</label>
-            <input type="text" name="name" placeholder="お名前" required>
+            <label for="cfName">お名前</label>
+            <input type="text" id="cfName" name="name" placeholder="お名前" required>
           </div>
 
           <div class="form-field">
-            <label>電話番号</label>
-            <input type="tel" name="phone" placeholder="電話番号">
+            <label for="cfPhone">電話番号</label>
+            <input type="tel" id="cfPhone" name="phone" placeholder="電話番号">
           </div>
 
           <div class="form-field">
-            <label>メールアドレス</label>
-            <input type="email" name="email" placeholder="メールアドレス" required>
+            <label for="cfEmail">メールアドレス</label>
+            <input type="email" id="cfEmail" name="email" placeholder="メールアドレス" required>
           </div>
 
           <div class="form-field">
-            <label>お問い合わせ内容</label>
-            <textarea name="message" rows="6" placeholder="お問い合わせ内容" required></textarea>
+            <label for="cfMsg">お問い合わせ内容</label>
+            <textarea id="cfMsg" name="message" rows="6" placeholder="お問い合わせ内容" required></textarea>
           </div>
 
           <button type="submit" class="submit">送信</button>
@@ -168,5 +169,20 @@ footer{text-align:center;color:var(--muted);padding:18px;margin-top:30px}
   </div>
 </footer>
 
+<script>
+// 제휴 문의: 관리 페이지 문의함(stay.coconehouse.com)에 먼저 저장한 뒤, 이어서 Formspree로 보내 알림 메일을 받습니다.
+(function(){
+  var f=document.getElementById('contactForm'); if(!f) return;
+  f.addEventListener('submit',function(e){
+    if(f.dataset.sent) return; e.preventDefault();
+    var d={}; new FormData(f).forEach(function(v,k){ if(k.charAt(0)!=='_') d[k]=v; });
+    d.source=location.hostname+location.pathname; d.lang=document.documentElement.lang||'';
+    var done=function(){ f.dataset.sent='1'; f.submit(); };
+    var t=setTimeout(done,4000);
+    fetch('https://stay.coconehouse.com/api/inquiry',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d),keepalive:true})
+      .catch(function(){}).then(function(){ clearTimeout(t); done(); });
+  });
+})();
+</script>
 </body>
 </html>
