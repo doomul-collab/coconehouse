@@ -6,7 +6,7 @@
   {
    "type": "house",
    "status": "가격 변경",
-   "title": "중고 단독주택 (東区西戸崎2, 건물명 표기 없음)",
+   "title": "",
    "price": 3280,
    "address": "福岡県福岡市東区西戸崎2",
    "ward": "東区",
@@ -15,9 +15,12 @@
    "layout": "4LDK",
    "area": 98.53,
    "land_area": 126.33,
-   "built": "2019年9月",
+   "built": "2019년 9월",
    "url": "https://click.e.suumo.jp/?qs=ABl7ImQiOjUwODksInQiOjgwNDYsInMiOjd9AAcAAAAACzkaxixR0xsuHHvqSUrDpQjqU9UCpJj2mLWDuDZE-5YSq6NEEn9hDI2parjzD6TC_M30xzwJPDToe_VcAb1Cowgwt4sBhV4fQ-gUbuzCI7lX",
-   "source": "SUUMO"
+   "source": "SUUMO",
+   "title_ko": "",
+   "address_ko": "후쿠오카현 후쿠오카시 히가시구 사이토자키 2초메",
+   "station_ko": "JR 가시이선 사이토자키역"
   }
  ]
 }

@@ -6,7 +6,7 @@
   {
    "type": "mansion",
    "status": "신착",
-   "title": "투자용 맨션 (南区大楠, 건물명 표기 없음)",
+   "title": "",
    "price": 380,
    "address": "福岡県福岡市南区大楠",
    "ward": "南区",
@@ -14,11 +14,14 @@
    "walk": 14,
    "layout": "",
    "area": null,
-   "built": "1994年3月",
+   "built": "1994년 3월",
    "yield": 11.05,
    "url": "https://www.kenbiya.com/pp1/f/fukuoka/fukuoka-shi/3/re_4902065kln/",
    "source": "健美家",
-   "minpaku": false
+   "minpaku": false,
+   "title_ko": "",
+   "address_ko": "후쿠오카현 후쿠오카시 미나미구 오구스",
+   "station_ko": "니시테쓰 덴진오무타선 다카미야역"
   },
   {
    "type": "mansion",
@@ -31,7 +34,7 @@
    "walk": 9,
    "layout": "",
    "area": null,
-   "built": "1988年12月",
+   "built": "1988년 12월",
    "yield": 8.49,
    "url": "https://www.kenbiya.com/pp1/f/fukuoka/fukuoka-shi/2/re_49004231of/",
    "source": "健美家",
@@ -46,13 +49,17 @@
     "l2024": true,
     "l2026": true,
     "current": true,
-    "last": "2026-07-09"
-   }
+    "last": "2026-07-09",
+    "name_ko": "라 레지단스 도 판테루"
+   },
+   "title_ko": "라 레지단스 도 판테루",
+   "address_ko": "후쿠오카현 후쿠오카시 주오구 아라토 2초메 5-30",
+   "station_ko": "후쿠오카시 지하철 구코선 오호리코엔역"
   },
   {
    "type": "mansion",
    "status": "신착",
-   "title": "투자용 맨션 (東区松香台2丁目, 건물명 표기 없음)",
+   "title": "",
    "price": 396,
    "address": "福岡県福岡市東区松香台2丁目10-43",
    "ward": "東区",
@@ -60,16 +67,19 @@
    "walk": 6,
    "layout": "",
    "area": 20.23,
-   "built": "1996年3月",
+   "built": "1996년 3월",
    "yield": 10.0,
    "url": "https://www.kenbiya.com/pp1/f/fukuoka/fukuoka-shi/4/re_4899956cvb/",
    "source": "健美家",
-   "minpaku": false
+   "minpaku": false,
+   "title_ko": "",
+   "address_ko": "후쿠오카현 후쿠오카시 히가시구 마쓰카다이 2초메 10-43",
+   "station_ko": "JR 가고시마본선 규산다이마에역"
   },
   {
    "type": "mansion",
    "status": "신착",
-   "title": "투자용 맨션 (南区玉川町, 건물명 표기 없음)",
+   "title": "",
    "price": 493,
    "address": "福岡県福岡市南区玉川町18-39",
    "ward": "南区",
@@ -77,16 +87,19 @@
    "walk": 7,
    "layout": "",
    "area": 17.85,
-   "built": "1995年1月",
+   "built": "1995년 1월",
    "yield": 9.0,
    "url": "https://www.kenbiya.com/pp1/f/fukuoka/fukuoka-shi/3/re_48999531fn/",
    "source": "健美家",
-   "minpaku": false
+   "minpaku": false,
+   "title_ko": "",
+   "address_ko": "후쿠오카현 후쿠오카시 미나미구 다마가와마치 18-39",
+   "station_ko": "니시테쓰 덴진오무타선 다카미야역"
   },
   {
    "type": "house",
    "status": "신착",
-   "title": "중고 단독주택 (東区西戸崎1, 건물명 표기 없음)",
+   "title": "",
    "price": 1580,
    "address": "福岡県福岡市東区西戸崎1",
    "ward": "東区",
@@ -95,14 +108,17 @@
    "layout": "4LDK",
    "area": 117.17,
    "land_area": 112.57,
-   "built": "1996年8月",
+   "built": "1996년 8월",
    "url": "https://click.e.suumo.jp/?qs=ABl7ImQiOjUwOTAsInQiOjgwNDYsInMiOjd9AAcAAAAAC0c5vU89yWadIar3KteS1O7mTKBE-ZikHmU00jz3PHjiYC8q37Ia2LP7EW0st-R34_lbwywVo5aLyXH2ivJ7ZS_z9RugUf9asE2uvL_NE6LC",
-   "source": "SUUMO"
+   "source": "SUUMO",
+   "title_ko": "",
+   "address_ko": "후쿠오카현 후쿠오카시 히가시구 사이토자키 1초메",
+   "station_ko": "JR 가시이선 사이토자키역"
   },
   {
    "type": "apartment",
    "status": "가격 변경",
-   "title": "일동 아파트 (城南区鳥飼4丁目, 8호, 건물명 표기 없음)",
+   "title": "",
    "price": 5000,
    "address": "福岡県福岡市城南区鳥飼四丁目",
    "ward": "城南区",
@@ -110,10 +126,13 @@
    "walk": 12,
    "layout": "",
    "area": null,
-   "built": "1984年7月",
+   "built": "1984년 7월",
    "yield": 7.14,
    "url": "https://www.kenbiya.com/pp2/f/fukuoka/fukuoka-shi/6/re_4773668epy/",
-   "source": "健美家"
+   "source": "健美家",
+   "title_ko": "",
+   "address_ko": "후쿠오카현 후쿠오카시 조난구 도리카이 4초메",
+   "station_ko": "후쿠오카시 지하철 나나쿠마선 베후역"
   }
  ]
 }

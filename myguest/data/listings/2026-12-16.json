@@ -28,13 +28,17 @@
     "l2024": false,
     "l2026": true,
     "current": true,
-    "last": "2026-09-10"
-   }
+    "last": "2026-09-10",
+    "name_ko": "메존 도 곤포토"
+   },
+   "title_ko": "메존 도 곤포토",
+   "address_ko": "후쿠오카현 후쿠오카시 미나미구 오하시 2초메 24-25",
+   "station_ko": "니시테쓰 덴진오무타선 오하시역"
   },
   {
    "type": "mansion",
    "status": "신착(주간 요약)",
-   "title": "투자용 맨션 (南区井尻4丁目, 건물명 표기 없음)",
+   "title": "",
    "price": 340,
    "address": "福岡県福岡市南区井尻4-41-1",
    "ward": "南区",
@@ -46,7 +50,10 @@
    "url": "https://www.kenbiya.com/pp1/f/fukuoka/fukuoka-shi/3/re_48898658my/",
    "source": "健美家",
    "minpaku": false,
-   "yield": 10.16
+   "yield": 10.16,
+   "title_ko": "",
+   "address_ko": "후쿠오카현 후쿠오카시 미나미구 이지리 4초메 41-1",
+   "station_ko": "JR 가고시마본선 사사바루역"
   },
   {
    "type": "mansion",
@@ -59,7 +66,7 @@
    "walk": 7,
    "layout": "",
    "area": null,
-   "built": "1991年10月",
+   "built": "1991년 10월",
    "url": "https://www.kenbiya.com/pp1/f/fukuoka/fukuoka-shi/1/re_4904517yzs/",
    "source": "健美家",
    "building": {
@@ -73,14 +80,21 @@
     "l2024": true,
     "l2026": true,
     "current": true,
-    "last": "2025-08-27"
+    "last": "2025-08-27",
+    "name_ko": "라 레지단스 도 후쿠오카켄초마에"
    },
-   "yield": 9.33
+   "yield": 9.33,
+   "title_ko": "라 레지단스 도 후쿠오카켄초마에",
+   "address_ko": "후쿠오카현 후쿠오카시 하카타구 지요 1초메 30-24",
+   "station_ko": "JR 가고시마본선 요시즈카역",
+   "reading_check": [
+    "福岡県庁前"
+   ]
   },
   {
    "type": "mansion",
    "status": "신착(주간 요약)",
-   "title": "투자용 맨션 (中央区白金, 건물명 표기 없음)",
+   "title": "",
    "price": 450,
    "address": "福岡県福岡市中央区白金",
    "ward": "中央区",
@@ -92,12 +106,15 @@
    "url": "https://www.kenbiya.com/pp1/f/fukuoka/fukuoka-shi/2/re_4897967pdz/",
    "source": "健美家",
    "minpaku": false,
-   "yield": 9.33
+   "yield": 9.33,
+   "title_ko": "",
+   "address_ko": "후쿠오카현 후쿠오카시 주오구 시로가네",
+   "station_ko": "후쿠오카시 지하철 나나쿠마선 야쿠인역"
   },
   {
    "type": "house",
    "status": "신착",
-   "title": "중고 단독주택 (城南区友丘5丁目, 건물명 표기 없음)",
+   "title": "",
    "price": 2090,
    "address": "福岡県福岡市城南区友丘5",
    "ward": "城南区",
@@ -106,14 +123,17 @@
    "layout": "3LDK",
    "area": 72.82,
    "land_area": 198.44,
-   "built": "1978年11月",
+   "built": "1978년 11월",
    "url": "https://click.e.suumo.jp/?qs=ABl7ImQiOjUwOTEsInQiOjgwNDYsInMiOjd9AAcAAAAAC1iDTQj4DdQqgv9dMD9e89oIAy3Wkk3-Hx-9HHnVGGjiScVjWV9KkVWSciPYkqwt1PhTtATyWi5no3OlE3FtybHeEnXpCodyGNU_5hE3Wp8F",
-   "source": "SUUMO"
+   "source": "SUUMO",
+   "title_ko": "",
+   "address_ko": "후쿠오카현 후쿠오카시 조난구 도모카 5초메",
+   "station_ko": "지하철 나나쿠마선 가나야마역"
   },
   {
    "type": "apartment",
    "status": "신착(주간 요약)",
-   "title": "일동 아파트 (東区香椎駅東1丁目, 건물명 표기 없음)",
+   "title": "",
    "price": 3400,
    "address": "福岡県福岡市東区香椎駅東1丁目",
    "ward": "東区",
@@ -124,12 +144,15 @@
    "built": "",
    "url": "https://www.kenbiya.com/pp2/f/fukuoka/fukuoka-shi/4/re_4894064co3/",
    "source": "健美家",
-   "yield": 10.0
+   "yield": 10.0,
+   "title_ko": "",
+   "address_ko": "후쿠오카현 후쿠오카시 히가시구 가시이에키히가시 1초메",
+   "station_ko": "JR 가고시마본선 가시이역"
   },
   {
    "type": "apartment",
    "status": "신착(주간 요약)",
-   "title": "일동 아파트 (博多区那珂2丁目, 건물명 표기 없음)",
+   "title": "",
    "price": 4000,
    "address": "福岡県福岡市博多区那珂2丁目",
    "ward": "博多区",
@@ -140,12 +163,15 @@
    "built": "",
    "url": "https://www.kenbiya.com/pp2/f/fukuoka/fukuoka-shi/1/re_4898159vmh/",
    "source": "健美家",
-   "yield": 6.31
+   "yield": 6.31,
+   "title_ko": "",
+   "address_ko": "후쿠오카현 후쿠오카시 하카타구 나카 2초메",
+   "station_ko": "JR 가고시마본선 다케시타역"
   },
   {
    "type": "apartment",
    "status": "신착(주간 요약)",
-   "title": "일동 아파트 (博多区南八幡町2丁目, 건물명 표기 없음)",
+   "title": "",
    "price": 5980,
    "address": "福岡県福岡市博多区南八幡町2丁目8-9",
    "ward": "博多区",
@@ -156,12 +182,18 @@
    "built": "",
    "url": "https://www.kenbiya.com/pp2/f/fukuoka/fukuoka-shi/1/re_48970602sr/",
    "source": "健美家",
-   "yield": 6.36
+   "yield": 6.36,
+   "title_ko": "",
+   "address_ko": "후쿠오카현 후쿠오카시 하카타구 미나미 八幡町2丁目8-9",
+   "station_ko": "니시테쓰 덴진오무타선 잣쇼노쿠마역",
+   "reading_check": [
+    "南"
+   ]
   },
   {
    "type": "apartment",
    "status": "가격 변경",
-   "title": "일동 아파트 (城南区西片江2丁目, 6호, 건물명 표기 없음)",
+   "title": "",
    "price": 6580,
    "address": "福岡県福岡市城南区西片江2丁目21-3",
    "ward": "城南区",
@@ -169,10 +201,13 @@
    "walk": 12,
    "layout": "",
    "area": null,
-   "built": "2023年12月",
+   "built": "2023년 12월",
    "url": "https://www.kenbiya.com/pp2/f/fukuoka/fukuoka-shi/6/re_4798810h3q/",
    "source": "健美家",
-   "yield": 5.5
+   "yield": 5.5,
+   "title_ko": "",
+   "address_ko": "후쿠오카현 후쿠오카시 조난구 니시카타에 2초메 21-3",
+   "station_ko": "후쿠오카시 지하철 나나쿠마선 후쿠다이마에역"
   }
  ]
 }

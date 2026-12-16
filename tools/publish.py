@@ -7,6 +7,8 @@ day.json: {"date": "2026-12-14", "items": [...], "note": "..."}
  - myguest/data/index.json 의 날짜 목록을 갱신한다.
 """
 import json, sys
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
+from normalize import normalize
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
@@ -17,7 +19,7 @@ date = day["date"]
 out = DATA / "listings" / f"{date}.json"
 out.parent.mkdir(parents=True, exist_ok=True)
 
-items = day.get("items", [])
+items = [normalize(i) for i in day.get("items", [])]
 if out.exists():
     old = json.loads(out.read_text())
     seen = {i.get("url") or i.get("title") for i in items}
