@@ -62,7 +62,6 @@ def item_html(it):
         rooms = f", 신고 호실 {b['rooms']}" if b.get("rooms") else ""
         lines.append(f"민박 신고 이력: {ja_ko(b.get('name'), b.get('name_ko'))}, {lists} 목록{e(rooms)}"
                      + (", 현재 신고 중" if b.get("current") else ", 과거 이력"))
-    if it.get("minpaku") is False:
     if it.get("url"):
         lines.append(f'<a href="{e(it["url"])}">매물 보기 ({e(it.get("source") or "사이트")})</a>')
     return "<li>" + "<br>".join(lines) + "</li>"
