@@ -82,7 +82,7 @@ def to_kata(s):
 def kana_to_hangul(kana):
     """가타카나/히라가나 한 단어를 한글로. 가나가 아닌 글자는 그대로 둔다."""
     s = to_kata(kana)
-    out, i, prev_v, first = "", 0, None, True
+    out, i, prev_v, first, prev_k = "", 0, None, True, None
     while i < len(s):
         c = s[i]
         two = s[i:i + 2]
@@ -101,11 +101,12 @@ def kana_to_hangul(kana):
         # 장음: オウ·ウウ의 ウ, オオ의 두 번째 オ는 생략
         if key == "ウ" and prev_v in ("ㅗ", "ㅛ", "ㅜ", "ㅠ"):
             continue
-        if key == "オ" and prev_v in ("ㅗ", "ㅛ"):
+        if key == "オ" and prev_k in ("オ", "ド", "ト", "ゴ", "コ", "ホ", "ボ", "ロ", "ヨ", "ショ", "ジョ", "チョ", "キョ", "リョ") and prev_k != "モ":
             continue
         h = v[0 if first else 1] if isinstance(v, tuple) else v
         out += h
         prev_v = VOWEL_OF.get(key)
+        prev_k = key
         first = False
     return out
 
@@ -150,10 +151,15 @@ def address_ko(addr, unknown=None):
     ward = next((w for w in WARDS_KO if a.startswith(w)), None)
     if ward:
         parts.append(WARDS_KO[ward]); a = a[len(ward):]
-    m = re.match(r"([^\d一二三四五六七八九十]+)(.*)", a)
-    town, rest = (m.group(1), m.group(2)) if m else ("", a)
     towns = TOWNS.get(ward, {}) if ward else {k: v for d in TOWNS.values() for k, v in d.items()}
-    hit = max((t for t in towns if town.startswith(t)), key=len, default=None)
+    hit = max((t for t in towns if a.startswith(t)), key=len, default=None)
+    if hit:
+        town, rest = hit, a[len(hit):]
+        m2 = re.match(r"([^\d一二三四五六七八九十]*)(.*)", rest)
+        town, rest = hit + m2.group(1), m2.group(2)
+    else:
+        m = re.match(r"([^\d一二三四五六七八九十]+)(.*)", a)
+        town, rest = (m.group(1), m.group(2)) if m else ("", a)
     has_chome = True
     if hit:
         parts.append(kana_to_hangul(towns[hit][0]))

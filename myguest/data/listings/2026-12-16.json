@@ -127,7 +127,7 @@
    "url": "https://click.e.suumo.jp/?qs=ABl7ImQiOjUwOTEsInQiOjgwNDYsInMiOjd9AAcAAAAAC1iDTQj4DdQqgv9dMD9e89oIAy3Wkk3-Hx-9HHnVGGjiScVjWV9KkVWSciPYkqwt1PhTtATyWi5no3OlE3FtybHeEnXpCodyGNU_5hE3Wp8F",
    "source": "SUUMO",
    "title_ko": "",
-   "address_ko": "후쿠오카현 후쿠오카시 조난구 도모카 5초메",
+   "address_ko": "후쿠오카현 후쿠오카시 조난구 도모오카 5초메",
    "station_ko": "지하철 나나쿠마선 가나야마역"
   },
   {
@@ -184,11 +184,8 @@
    "source": "健美家",
    "yield": 6.36,
    "title_ko": "",
-   "address_ko": "후쿠오카현 후쿠오카시 하카타구 미나미 八幡町2丁目8-9",
-   "station_ko": "니시테쓰 덴진오무타선 잣쇼노쿠마역",
-   "reading_check": [
-    "南"
-   ]
+   "address_ko": "후쿠오카현 후쿠오카시 하카타구 미나미하치만마치 2초메 8-9",
+   "station_ko": "니시테쓰 덴진오무타선 잣쇼노쿠마역"
   },
   {
    "type": "apartment",
