@@ -87,7 +87,7 @@ def build(day, types, admin_note=""):
                      + "".join(item_html(i) for i in ref) + "</ul>")
     if admin_note:
         parts.append("<h2>관리자 메모</h2><p>" + e(admin_note).replace("\n", "<br>") + "</p>")
-    parts.append(f'<p>전체 기록과 민박 기준 맨션 목록(회원 로그인): <a href="{PAGE}">{PAGE}</a></p>')
+    parts.append(f'<p>전체 보기: <a href="{PAGE}">{PAGE}</a></p>')
     parts.append("<p>수신을 원하지 않으시면 이 메일에 답장으로 알려 주세요.</p>")
     return {"subject": subject, "html": "\n".join(parts), "count": len(ok), "ref": len(ref)}
 
