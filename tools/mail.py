@@ -45,7 +45,7 @@ def item_html(it):
     head = f"[{e(it.get('status') or '신착')}] {TYPE.get(it.get('type'), '')} · "
     head += ja_ko(it["title"], it["title_ko"]) if it["title"] else "건물명 없음"
     if it.get("minpaku") is False:
-        head = "민박 불가(참고): " + head
+        head = "민박 불가: " + head
     lines.append(f"<strong>{head}</strong>")
     spec = [price(it), it.get("layout") or "", f"{it['area']}㎡" if it.get("area") else "",
             f"{it['built']} 준공" if it.get("built") else "",
@@ -63,7 +63,6 @@ def item_html(it):
         lines.append(f"민박 신고 이력: {ja_ko(b.get('name'), b.get('name_ko'))}, {lists} 목록{e(rooms)}"
                      + (", 현재 신고 중" if b.get("current") else ", 과거 이력"))
     if it.get("minpaku") is False:
-        lines.append("민박 불가: 민박 신고 목록에 없는 건물입니다. 500만엔 이하라 참고로 알려 드립니다.")
     if it.get("url"):
         lines.append(f'<a href="{e(it["url"])}">매물 보기 ({e(it.get("source") or "사이트")})</a>')
     return "<li>" + "<br>".join(lines) + "</li>"
@@ -77,7 +76,7 @@ def build(day, types, admin_note=""):
     subject = f"[코코네하우스] 후쿠오카 민박 가능 신규 매물 {md} (민박 가능 {len(ok)}건, 참고 {len(ref)}건)"
     cnt = ", ".join(f"{TYPE[t]} {sum(1 for i in ok if i.get('type') == t)}건" for t in ORDER if t in types)
     parts = [f"<p>오늘 민박 가능 신규 {len(ok)}건: {cnt}. 민박 불가 참고 맨션 {len(ref)}건.</p>",
-             "<p>건물명·주소·역은 일본어 원문이고, 괄호 안은 일본어 발음을 한글로 적은 것입니다.</p>"]
+             "<p>괄호 안은 일본어 발음입니다.</p>"]
     if not items:
         parts.append(f"<p>{e(day.get('note') or '오늘은 조건에 맞는 신규 물건이 없습니다.')}</p>")
     for t in ORDER:
@@ -85,7 +84,7 @@ def build(day, types, admin_note=""):
         if sub:
             parts.append(f"<h2>{TYPE[t]} {len(sub)}건</h2><ul>" + "".join(item_html(i) for i in sub) + "</ul>")
     if ref:
-        parts.append(f"<h2>민박 불가(참고) {len(ref)}건 — 500만엔 이하 맨션, 민박 신고 목록에 없음</h2><ul>"
+        parts.append(f"<h2>민박 불가 (참고용) {len(ref)}건</h2><ul>"
                      + "".join(item_html(i) for i in ref) + "</ul>")
     if admin_note:
         parts.append("<h2>관리자 메모</h2><p>" + e(admin_note).replace("\n", "<br>") + "</p>")
